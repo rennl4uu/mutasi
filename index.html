@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Permutasi & Kombinasi</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Permutasi, Kombinasi & Kalkulator</h1>
+        </header>
+
+        <!-- ===== TAB NAV ===== -->
+        <div class="tabs">
+            <button class="active" onclick="openTab('permutasi')">Materi Permutasi</button>
+            <button onclick="openTab('kombinasi')">Materi Kombinasi</button>
+            <button onclick="openTab('kalkulator')">Kalkulator & Analisis</button>
+        </div>
+
+        <!-- ===== TAB PERMUTASI ===== -->
+        <section id="permutasi" class="tab-content active materi">
+            <h2>1️⃣ Pengertian Permutasi</h2>
+            <p>
+                <strong>Permutasi</strong> adalah susunan atau pengaturan objek yang <em>memperhatikan urutan</em>.
+                Jika terdapat <em>n</em> objek dan diambil sebanyak <em>r</em> secara berurutan, maka rumusnya:
+            </p>
+
+            <div class="rumus">
+                P(n,r) = n! / (n − r)!
+            </div>
+
+            <p>
+                Contoh: Dari 5 siswa, berapa cara memilih ketua dan wakil?
+                Karena posisi berbeda, maka menggunakan permutasi.
+            </p>
+        </section>
+
+        <!-- ===== TAB KOMBINASI ===== -->
+        <section id="kombinasi" class="tab-content materi">
+            <h2>2️⃣ Pengertian Kombinasi</h2>
+            <p>
+                <strong>Kombinasi</strong> adalah cara memilih objek tanpa memperhatikan urutan.
+                Rumusnya:
+            </p>
+
+            <div class="rumus">
+                C(n,r) = n! / (r!(n − r)!)
+            </div>
+
+            <p>
+                Contoh: Dari 5 siswa, berapa cara memilih 3 orang untuk tim?
+                Urutan tidak penting → kombinasi.
+            </p>
+        </section>
+
+        <!-- ===== TAB KALKULATOR (DIPERBARUI) ===== -->
+        <section id="kalkulator" class="tab-content">
+            <div class="calculator-header">
+                <h3><b>Kalkulator Permutasi & Kombinasi</b></h3>
+                <p class="subtitle">Hitung berbagai jenis permutasi dan kombinasi dengan analisis lengkap</p>
+            </div>
+
+            <!-- Input Parameter -->
+            <div class="param-grid">
+                <div class="param-group">
+                    <div class="param-label">n (jumlah elemen)</div>
+                    <div class="param-input">
+                        <input type="number" id="input-n" value="0" min="0">
+                        <div class="param-description">Masukkan jumlah total elemen</div>
+                    </div>
+                </div>
+                <div class="param-group">
+                    <div class="param-label">r (jumlah terpilih)</div>
+                    <div class="param-input">
+                        <input type="number" id="input-r" value="0" min="0">
+                        <div class="param-description">Masukkan jumlah yang dipilih</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mode Selection -->
+            <div class="mode-selection">
+                <div class="mode-option">
+                    <input type="radio" id="mode-npr" name="mode" value="nPr" checked>
+                    <label for="mode-npr">Permutasi (nPr)</label>
+                </div>
+                <div class="mode-option">
+                    <input type="radio" id="mode-ncr" name="mode" value="nCr">
+                    <label for="mode-ncr">Kombinasi (nCr)</label>
+                </div>
+                <div class="mode-option">
+                    <input type="radio" id="mode-rep-perm" name="mode" value="repetition_permutation">
+                    <label for="mode-rep-perm">Permutasi dengan pengulangan</label>
+                </div>
+                <div class="mode-option">
+                    <input type="radio" id="mode-rep-comb" name="mode" value="repetition_combination">
+                    <label for="mode-rep-comb">Kombinasi dengan pengulangan</label>
+                </div>
+                <div class="mode-option">
+                    <input type="radio" id="mode-circular" name="mode" value="circular">
+                    <label for="mode-circular">Permutasi sirkular</label>
+                </div>
+                <div class="mode-option">
+                    <input type="radio" id="mode-multinomial" name="mode" value="multinomial">
+                    <label for="mode-multinomial">Multinomial</label>
+                </div>
+            </div>
+
+            <!-- LATIHAN SOAL - INPUT USER -->
+            <div class="latihan-input">
+                <h4>📝 Latihan Soal (Input Manual)</h4>
+                <div class="soal-input-group">
+                    <textarea id="user-soal" placeholder="Masukkan soal latihan di sini. Contoh: 'Dari 8 siswa, berapa cara memilih 3 orang untuk menjadi pengurus kelas?'"></textarea>
+                    <button class="analyze-btn" id="btn-analyze">
+                        <span>🔍</span> Analisis & Hitung
+                    </button>
+                </div>
+            </div>
+
+            <!-- UJI CEPAT SECTION -->
+            <div class="uji-cepat">
+                <h4>⚡ Uji Cepat (Contoh Soal)</h4>
+                <div class="soal-grid">
+                    <button class="soal-btn" data-n="8" data-r="3" data-mode="nCr">
+                        8 siswa pilih 3 (kombinasi)
+                    </button>
+                    <button class="soal-btn" data-n="6" data-r="4" data-mode="nPr">
+                        6 huruf (permutasi)
+                    </button>
+                    <button class="soal-btn" data-n="4" data-r="4" data-mode="circular">
+                        4 orang melingkar (sirkular)
+                    </button>
+                    <button class="soal-btn" data-n="5" data-r="3" data-mode="repetition_permutation">
+                        Permutasi dengan pengulangan
+                    </button>
+                    <button class="soal-btn" data-n="5" data-r="0" data-mode="multinomial" data-multi="2,2,1">
+                        Multinomial (2,2,1)
+                    </button>
+                    <button class="soal-btn" data-n="10" data-r="4" data-mode="nCr">
+                        10 item pilih 4
+                    </button>
+                </div>
+            </div>
+
+            <!-- Multinomial Input (Hidden by Default) -->
+            <div id="multinomial-controls" class="hidden">
+                <div class="element-input">
+                    <label>Jumlah tiap kategori (pisahkan dengan koma, contoh: 2,2,1)</label>
+                    <input type="text" id="multinomial-counts" placeholder="2,2,1">
+                </div>
+            </div>
+
+            <!-- Element Input -->
+            <div class="element-input">
+                <label>Daftar elemen (opsional, pisahkan dengan koma)</label>
+                <textarea id="elements-list" placeholder="Contoh: A,B,C,D,E,F,G,H"></textarea>
+            </div>
+
+            <!-- Options -->
+            <div class="options-row">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="list-results" checked>
+                    <label for="list-results">Tampilkan daftar hasil</label>
+                </div>
+                <div class="limit-input">
+                    <label>Batas tampilan:</label>
+                    <input type="number" id="list-limit" value="200" min="1" max="1000">
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="calc-btn primary" id="btn-calc">
+                    <span>🧮</span> Hitung Sekarang
+                </button>
+                <button class="calc-btn secondary" id="btn-clear">
+                    <span>🔄</span> Reset Semua
+                </button>
+            </div>
+
+            <!-- Result Display -->
+            <div class="result-display hidden" id="result-display">
+                <div class="result-header">
+                    <div class="result-title">Hasil Perhitungan</div>
+                    <div class="result-mode" id="result-mode-label">Mode: -</div>
+                </div>
+                
+                <div class="result-main">
+                    <div class="result-number" id="result-number">0</div>
+                    <div class="result-label" id="result-type">Masukkan nilai untuk menghitung</div>
+                </div>
+                
+                <div class="result-formula" id="formula-display">
+                    Formula akan muncul di sini
+                </div>
+                
+                <!-- ANALISIS SECTION -->
+                <div class="analisis-section hidden" id="analisis-section">
+                    <h4>Analisis Langkah-Langkah</h4>
+                    <div class="analisis-content" id="analisis-content">
+                        Analisis akan muncul di sini
+                    </div>
+                </div>
+                
+                <div class="result-list hidden" id="result-list">
+                    <!-- List items will be added here -->
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            © Universitas Trunojoyo Madura - Kalkulator Matematika Diskrit
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
